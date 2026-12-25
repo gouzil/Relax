@@ -12,22 +12,18 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any
 
 import pytest
+import torch
+import transformers
+from megatron.bridge.models.conversion.auto_bridge import AutoBridge
 
-
-torch = pytest.importorskip("torch")
-transformers = pytest.importorskip("transformers")
-pytest.importorskip("megatron.bridge.models.conversion.model_bridge")
-
-from megatron.bridge.models.conversion.auto_bridge import AutoBridge  # noqa: E402
-
-from relax.models.deepseekv41.bridge import DeepSeekV41Bridge  # noqa: E402
-from relax.models.deepseekv41.configuration import (  # noqa: E402
+from relax.models.deepseekv41.bridge import DeepSeekV41Bridge
+from relax.models.deepseekv41.configuration import (
     DeepSeekV41Config,
     register_hf_config,
 )
-from relax.models.deepseekv41.execution_config import validate_execution_config  # noqa: E402
-from relax.models.deepseekv41.provider import DeepSeekV41ModelProvider  # noqa: E402
-from relax.utils.misc import resolve_is_vl_model  # noqa: E402
+from relax.models.deepseekv41.execution_config import validate_execution_config
+from relax.models.deepseekv41.provider import DeepSeekV41ModelProvider
+from relax.utils.misc import resolve_is_vl_model
 
 
 if TYPE_CHECKING:

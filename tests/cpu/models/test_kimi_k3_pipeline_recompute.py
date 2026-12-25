@@ -14,6 +14,8 @@ from datetime import timedelta
 from types import SimpleNamespace
 
 import pytest
+import torch
+from megatron.core.transformer.transformer_block import TransformerBlock
 
 from tests.cpu.models.test_kimi_k3_context_parallel import (
     _attention,
@@ -25,7 +27,6 @@ from tests.cpu.models.test_kimi_k3_context_parallel import (
 )
 
 
-torch = pytest.importorskip("torch")
 dist = torch.distributed
 
 
@@ -68,8 +69,6 @@ def _layer(module, layer_number, cp_group, cp_mode):
 
 
 def _block(layers):
-    from megatron.core.transformer.transformer_block import TransformerBlock
-
     block = TransformerBlock.__new__(TransformerBlock)
     torch.nn.Module.__init__(block)
     block.config = SimpleNamespace(
@@ -246,7 +245,6 @@ def _distributed_pipeline_recompute(rank, world_size, rendezvous, cp_mode):
 @pytest.mark.parametrize("cp_mode", ["headwise", "chunkwise"])
 def test_kimi_k3_cp2_pp2_full_uniform_recompute_preserves_two_microbatch_gradients(tmp_path, cp_mode):
     _bridge_layers()
-    pytest.importorskip("megatron.core.transformer.transformer_block")
     if not dist.is_available() or not dist.is_gloo_available():
         pytest.skip("K3 CP/pipeline recompute CPU test requires PyTorch Gloo support.")
     torch.multiprocessing.spawn(

@@ -13,16 +13,17 @@ from datetime import timedelta
 from pathlib import Path
 
 import pytest
+import torch
 
 
-torch = pytest.importorskip("torch")
 dist = torch.distributed
 
 
 def _runtime() -> tuple[type, type, type]:
-    lora = pytest.importorskip("megatron.bridge.peft.lora")
-    hc = pytest.importorskip("megatron.core.transformer.hyper_connection")
-    ple = pytest.importorskip("megatron.core.transformer.per_layer_embedding")
+    import megatron.bridge.peft.lora as lora
+    import megatron.core.transformer.hyper_connection as hc
+    import megatron.core.transformer.per_layer_embedding as ple
+
     if not hasattr(hc, "GatedResidualHyperConnection") or not hasattr(ple, "PerLayerEmbedding"):
         pytest.skip("Requires the Qwen3.8 HC/PLE model implementation")
     return lora.LoRA, hc.GatedResidualHyperConnection, ple.PerLayerEmbedding

@@ -14,14 +14,15 @@ from itertools import product
 from types import SimpleNamespace
 
 import pytest
+import torch
 
 
-torch = pytest.importorskip("torch")
 dist = torch.distributed
 
 
 def _bridge_layers():
-    module = pytest.importorskip("megatron.bridge.models.kimi.kimi_k3_layers")
+    import megatron.bridge.models.kimi.kimi_k3_layers as module
+
     if not hasattr(module.KimiK3Attention, "_forward_kda_context_parallel"):
         pytest.skip("Installed Bridge does not include the Kimi K3 CP port.")
     return module
@@ -354,8 +355,9 @@ def test_kimi_k3_cp_rejects_dynamic_groups_before_collectives():
 
 def test_kimi_k3_kda_kernel_preserves_safe_gate_and_transposed_cp_state(monkeypatch):
     _bridge_layers()
-    ops = pytest.importorskip("megatron.bridge.models.kimi.kimi_k3_ops")
-    fla_kda = pytest.importorskip("fla.ops.kda")
+    import fla.ops.kda as fla_kda
+    import megatron.bridge.models.kimi.kimi_k3_ops as ops
+
     captured = {}
     result = torch.empty(1, 8, 4, 2)
 

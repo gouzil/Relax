@@ -8,24 +8,20 @@ from math import prod
 from types import SimpleNamespace
 
 import pytest
+import torch
 import torch.nn.functional as F
+from megatron.core.transformer.transformer_layer import HyperConnectionTransformerLayer
 
-
-torch = pytest.importorskip("torch")
-pytest.importorskip("megatron.bridge.models.conversion.model_bridge")
-
-from megatron.core.transformer.transformer_layer import HyperConnectionTransformerLayer  # noqa: E402
-
-from relax.models.deepseekv41.model import V41TransformerLayer  # noqa: E402
-from relax.models.deepseekv41.ops import compressor  # noqa: E402
-from relax.models.deepseekv41.runtime import (  # noqa: E402
+from relax.models.deepseekv41.model import V41TransformerLayer
+from relax.models.deepseekv41.ops import compressor
+from relax.models.deepseekv41.runtime import (
     V41CarryPlan,
     V41IdsOnlyPlan,
     V41Runtime,
     v41_pack_carry,
     v41_unpack_carry,
 )
-from relax.models.deepseekv41.thd.layout import ThdLayout  # noqa: E402
+from relax.models.deepseekv41.thd.layout import ThdLayout
 
 
 @pytest.fixture
@@ -287,7 +283,6 @@ def test_cp_layout_keeps_real_sample_boundaries_separate_from_physical_tail() ->
 
 
 def test_padding_only_segments_do_not_own_positions_keys_or_candidates() -> None:
-    torch = pytest.importorskip("torch")
     params = _params(
         cu_seqlens_q_cpu=[0, 8],
         valid_seqlens_q_cpu=[0],
