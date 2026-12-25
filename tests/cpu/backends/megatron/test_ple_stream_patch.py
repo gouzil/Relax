@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Relax Authors. All Rights Reserved.
 
+import importlib
 import math
 
 import pytest
@@ -11,8 +12,9 @@ from torch.utils.checkpoint import checkpoint
 
 @pytest.fixture(autouse=True)
 def _require_qwen38_mcore():
-    hc = pytest.importorskip("megatron.core.transformer.hyper_connection")
-    pytest.importorskip("megatron.core.transformer.per_layer_embedding")
+    import megatron.core.transformer.hyper_connection as hc
+
+    importlib.import_module("megatron.core.transformer.per_layer_embedding")
     if not hasattr(hc, "gated_residual_group_rmsnorm"):
         pytest.skip("Requires the image-built Qwen38 MCore runtime")
 

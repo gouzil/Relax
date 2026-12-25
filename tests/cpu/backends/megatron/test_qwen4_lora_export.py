@@ -8,7 +8,6 @@ import torch
 
 @pytest.mark.parametrize("per_expert", [False, True], ids=["shared", "per-expert"])
 def test_qwen4_packed_fc1_export_restores_gate_up_rows(monkeypatch, per_expert):
-    pytest.importorskip("megatron.bridge", exc_type=ImportError)
     from megatron.bridge.models.conversion.model_bridge import WeightConversionTask
     from megatron.bridge.models.conversion.param_mapping import ColumnParallelMapping
     from megatron.bridge.models.conversion.peft_bridge import AdapterWeightConversionTask

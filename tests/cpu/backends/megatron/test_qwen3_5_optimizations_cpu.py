@@ -146,9 +146,9 @@ def test_selected_main_head_matches_dense_masked_loss_and_gradients(rows):
 
 @pytest.mark.parametrize("full_layer", [False, True])
 def test_expert_static_forward_preserves_checkpoint_gradients(full_layer):
+    import megatron.core.transformer.moe.experts as experts
     from torch.utils.checkpoint import checkpoint
 
-    experts = pytest.importorskip("megatron.core.transformer.moe.experts", exc_type=ImportError)
     hidden = torch.randn(3, 4, requires_grad=True)
     probs = torch.randn(3, 1, requires_grad=True)
     counts = torch.tensor([3])

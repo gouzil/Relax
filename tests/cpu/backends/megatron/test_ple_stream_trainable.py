@@ -32,7 +32,7 @@ TRAINABLE = {
 
 @pytest.fixture
 def setup(monkeypatch):
-    native = pytest.importorskip("megatron.core.transformer.per_layer_embedding")
+    import megatron.core.transformer.per_layer_embedding as native
     from megatron.core.ssm import mamba_context_parallel as cp
     from megatron.core.tensor_parallel import mappings
     from megatron.core.tensor_parallel import random as tp_random
