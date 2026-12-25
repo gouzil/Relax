@@ -86,7 +86,7 @@ def test_reordered_child_groups_keep_distinct_outer_steps():
 
 
 def test_installed_hdo_state_dict_keeps_group_counter_and_moment_aliases():
-    module = pytest.importorskip("megatron.core.optimizer.cpu_offloading.hybrid_optimizer")
+    import megatron.core.optimizer.cpu_offloading.hybrid_optimizer as module
 
     class HDO(module.HybridDeviceOptimizer):
         pass

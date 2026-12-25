@@ -12,7 +12,8 @@ from relax.models.qwen3_8.ops.hc_fused_mix import gated_residual_mix
 
 
 def test_hc_projection_dtype_outputs_and_gradients_match_native(monkeypatch):
-    native_module = pytest.importorskip("megatron.core.transformer.hyper_connection")
+    import megatron.core.transformer.hyper_connection as native_module
+
     if not hasattr(native_module, "GatedResidualHyperConnection"):
         pytest.skip("Requires image-built Qwen3.8 native HC")
     monkeypatch.setenv("RELAX_QWEN38_HC_FUSED_MIX", "0")

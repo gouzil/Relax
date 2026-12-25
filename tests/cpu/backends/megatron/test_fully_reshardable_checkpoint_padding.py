@@ -2,12 +2,11 @@
 
 from types import SimpleNamespace
 
-import pytest
 import torch
 
 
 def test_fully_reshardable_checkpoint_slices_coalesced_optimizer_states():
-    optimizer_module = pytest.importorskip("megatron.core.optimizer.distrib_optimizer", exc_type=ImportError)
+    import megatron.core.optimizer.distrib_optimizer as optimizer_module
     from megatron.core.dist_checkpointing.mapping import ShardedTensor
 
     param_sizes = (4, 3, 2)

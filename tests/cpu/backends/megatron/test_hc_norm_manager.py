@@ -9,7 +9,8 @@ import torch
 
 
 def test_post_mlp_releases_manager_and_accepts_repeated_replay():
-    layers = pytest.importorskip("megatron.core.transformer.transformer_layer")
+    import megatron.core.transformer.transformer_layer as layers
+
     if not hasattr(layers, "HyperConnectionTransformerLayer"):
         pytest.skip("Requires the image-built HC layer")
     from megatron.core.pipeline_parallel.fine_grained_activation_offload import (

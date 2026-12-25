@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Relax Authors. All Rights Reserved.
 
 from datetime import timedelta
+from importlib import import_module
 from types import SimpleNamespace
 
 import pytest
@@ -91,5 +92,5 @@ def _pp_embedding_worker(rank, rendezvous):
 
 @pytest.mark.skipif(not dist.is_gloo_available(), reason="CPU coverage requires Gloo")
 def test_fsdp_v1_sums_pp_mtp_embedding_shards_before_update(tmp_path):
-    pytest.importorskip("megatron.core.distributed.fsdp.src.megatron_fsdp.param_and_grad_buffer")
+    import_module("megatron.core.distributed.fsdp.src.megatron_fsdp.param_and_grad_buffer")
     mp.spawn(_pp_embedding_worker, args=((tmp_path / "rendezvous").as_uri(),), nprocs=2, join=True)
