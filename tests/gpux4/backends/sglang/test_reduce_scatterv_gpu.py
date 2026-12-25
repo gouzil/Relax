@@ -7,9 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
-
-torch = pytest.importorskip("torch")
+import torch
 
 
 def _check_reduce_scatterv(rank: int, init_method: str) -> None:
