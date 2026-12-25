@@ -8,9 +8,6 @@ from types import SimpleNamespace
 
 import pytest
 
-
-pytest.importorskip("transfer_queue.sampler")
-
 from relax.backends.fsdp_turbo.performance_config import PerformanceConfig
 from relax.backends.fsdp_turbo.turbo_config_utils import get_turbo_dp_size, length_round_sampler
 from relax.utils.data.length_sorted_rounds import LengthSortedRoundSampler, assign_rounds, round_microbatches

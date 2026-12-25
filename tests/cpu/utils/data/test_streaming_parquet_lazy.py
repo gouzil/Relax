@@ -5,8 +5,9 @@ import pytest
 
 
 def test_streaming_parquet_lazy_reads_only_requested_groups(tmp_path, monkeypatch):
-    pa = pytest.importorskip("pyarrow")
-    pq = pytest.importorskip("pyarrow.parquet")
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
     from relax.utils.data.streaming_dataset import StreamingReader
 
     rows = [{"nested": [{"num": i}], "binary": bytes([i])} for i in range(7)]
@@ -34,8 +35,9 @@ def test_streaming_parquet_lazy_reads_only_requested_groups(tmp_path, monkeypatc
 
 @pytest.mark.parametrize("lazy", ["0", "1"])
 def test_streaming_parquet_batch_respects_file_slice(tmp_path, monkeypatch, lazy):
-    pa = pytest.importorskip("pyarrow")
-    pq = pytest.importorskip("pyarrow.parquet")
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
     from relax.utils.data.streaming_dataset import StreamingReader
 
     path = tmp_path / "sliced.parquet"
@@ -53,8 +55,9 @@ def test_streaming_parquet_batch_respects_file_slice(tmp_path, monkeypatch, lazy
 
 
 def test_streaming_parquet_lazy_keeps_shard_and_row_identity(tmp_path, monkeypatch):
-    pa = pytest.importorskip("pyarrow")
-    pq = pytest.importorskip("pyarrow.parquet")
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
     from relax.utils.data.streaming_dataset import CompositeStreamingReader
 
     paths = []

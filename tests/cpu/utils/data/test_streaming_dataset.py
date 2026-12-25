@@ -193,8 +193,8 @@ class TestStreamingReader:
 
     @pytest.fixture
     def multi_parquet_files(self):
-        pa = pytest.importorskip("pyarrow")
-        pq = pytest.importorskip("pyarrow.parquet")
+        import pyarrow as pa
+        import pyarrow.parquet as pq
 
         data1 = [
             {"text": "pa0", "label": "l0"},

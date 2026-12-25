@@ -59,7 +59,8 @@ class _CPUWorker:
 
 
 def test_ray_dispatch_exports_one_child_per_worker_process(tmp_path, monkeypatch):
-    ray = pytest.importorskip("ray")
+    import ray
+
     from relax.distributed.ray.actor_group import RayTrainGroup
 
     monkeypatch.setenv("OTEL_EXPORTER_FILE_DIR", str(tmp_path))
