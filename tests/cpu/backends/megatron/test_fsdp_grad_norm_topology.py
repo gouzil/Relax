@@ -11,17 +11,17 @@ import pytest
 import torch
 import torch.distributed as dist
 import torch.multiprocessing as mp
+from megatron.core.distributed.fsdp.src.megatron_fsdp.param_and_grad_buffer import (
+    BucketingPolicy,
+    ParamAndGradBuffer,
+    _get_parameter_groups,
+    make_fsdp_dtensor,
+)
 
 
 def _check_topology(rank, url):
     import megatron.core.optimizer as factory
     from megatron.core.distributed.distributed_data_parallel_config import DistributedDataParallelConfig
-    from megatron.core.distributed.fsdp.src.megatron_fsdp.param_and_grad_buffer import (
-        BucketingPolicy,
-        ParamAndGradBuffer,
-        _get_parameter_groups,
-        make_fsdp_dtensor,
-    )
     from megatron.core.distributed.fsdp.src.megatron_fsdp.utils import FSDPDistributedIndex
     from megatron.core.optimizer.distrib_optimizer import DistributedOptimizer
     from megatron.core.optimizer.optimizer import ChainedOptimizer
@@ -436,7 +436,6 @@ def _check_topology(rank, url):
 
 
 def test_fsdp_norm_counts_each_model_shard_once(tmp_path):
-    pytest.importorskip("megatron.core.distributed.fsdp.src.megatron_fsdp.param_and_grad_buffer")
     if not dist.is_gloo_available():
         pytest.skip("Requires the CPU Gloo backend")
     context = mp.spawn(_check_topology, args=((tmp_path / "rendezvous").as_uri(),), nprocs=4, join=False)

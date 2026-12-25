@@ -11,10 +11,10 @@ import pytest
 import torch
 import torch.distributed as dist
 import torch.multiprocessing as mp
+from megatron.bridge.peft.utils import mark_expert_parallel_replicated
 
 
 def _expert_adapter_worker(rank: int, rendezvous: str) -> None:
-    from megatron.bridge.peft.utils import mark_expert_parallel_replicated
     from megatron.core.optimizer.optimizer import MegatronOptimizer, copy_optimizer_param_metadata
     from megatron.core.transformer.transformer_config import TransformerConfig
 
@@ -139,7 +139,6 @@ def _expert_adapter_worker(rank: int, rendezvous: str) -> None:
 
 
 def test_train_finalizer_sums_fused_expert_gradients_once_per_step(tmp_path, monkeypatch):
-    pytest.importorskip("megatron.bridge.peft.utils", exc_type=ImportError)
     if not dist.is_gloo_available():
         pytest.skip("CPU expert-gradient regression requires Gloo")
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "")

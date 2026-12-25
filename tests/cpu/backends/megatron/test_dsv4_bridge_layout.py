@@ -7,7 +7,7 @@ from transformers import PretrainedConfig
 
 
 def _dsv4_configs(tmp_path, logical_layers, logical_layout, mtp_layers, pp_size):
-    dsv4 = pytest.importorskip("megatron.bridge.models.deepseek.deepseek_v4_bridge")
+    import megatron.bridge.models.deepseek.deepseek_v4_bridge as dsv4
 
     class Config(PretrainedConfig):
         model_type = "deepseek_v4"
