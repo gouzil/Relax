@@ -19,12 +19,10 @@ import sys
 from types import ModuleType
 
 import pytest
+import torch
+from torch import nn
 
-
-torch = pytest.importorskip("torch")
-from torch import nn  # noqa: E402
-
-from relax.utils.megatron_peft_utils import (  # noqa: E402
+from relax.utils.megatron_peft_utils import (
     GDN_SGLANG_FUSED_MODULE,
     convert_megatron_to_hf_target_modules,
     convert_megatron_to_sglang_target_modules,

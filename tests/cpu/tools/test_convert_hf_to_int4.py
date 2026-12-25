@@ -19,9 +19,9 @@ import importlib.util
 import pathlib
 
 import pytest
+import torch
 
 
-torch = pytest.importorskip("torch")
 pytest.importorskip("safetensors")
 import safetensors  # noqa: E402
 import safetensors.torch  # noqa: E402

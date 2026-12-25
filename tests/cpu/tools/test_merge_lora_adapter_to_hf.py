@@ -12,9 +12,8 @@ import sys
 from argparse import Namespace
 
 import pytest
+import torch
 
-
-torch = pytest.importorskip("torch")
 
 _SCRIPT_PATH = pathlib.Path(__file__).resolve().parents[3] / "scripts/tools/merge_lora_adapter_to_hf.py"
 
