@@ -12,7 +12,8 @@ import pytest
 
 @pytest.fixture
 def controller_factory(monkeypatch):
-    module = pytest.importorskip("transfer_queue.controller")
+    import transfer_queue.controller as module
+
     controller_type = module.TransferQueueController.__ray_metadata__.modified_class
     # Only isolate network setup: allocation, completion, clear and checkpoint
     # still execute the dependency's actual implementation.

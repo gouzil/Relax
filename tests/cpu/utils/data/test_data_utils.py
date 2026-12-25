@@ -161,8 +161,8 @@ def test_dataset_loads_preencoded_text_with_multimodal_processor(tmp_path):
 def test_dataset_loads_raw_nested_labels_and_native_template_ids(tmp_path, monkeypatch, streaming, prompt):
     """The tokenizer boundary returns IDs that cannot be recovered from display
     text."""
-    pa = pytest.importorskip("pyarrow")
-    pq = pytest.importorskip("pyarrow.parquet")
+    import pyarrow as pa
+    import pyarrow.parquet as pq
 
     class NativeTokenizer:
         def apply_chat_template(self, messages, *, tokenize, add_generation_prompt, tools, enable_thinking):
