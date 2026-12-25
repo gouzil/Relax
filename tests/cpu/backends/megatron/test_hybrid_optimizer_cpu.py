@@ -15,14 +15,11 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING
 
 import pytest
+import torch
+from megatron.core.optimizer.cpu_offloading import hybrid_optimizer as hybrid_module
+from megatron.core.optimizer.distrib_optimizer import DistributedOptimizer
 
-
-torch = pytest.importorskip("torch")
-hybrid_module = pytest.importorskip("megatron.core.optimizer.cpu_offloading.hybrid_optimizer")
-
-from megatron.core.optimizer.distrib_optimizer import DistributedOptimizer  # noqa: E402
-
-from relax.backends.megatron.compat import (  # noqa: E402
+from relax.backends.megatron.compat import (
     _patch_hdo_group_steps,
     patch_hybrid_optimizer_native_fp32_checkpoint_load,
     preserve_hdo_dp_reshardable_steps_on_load,

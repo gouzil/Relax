@@ -6,12 +6,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import torch
+from megatron.training import checkpointing as mcore_checkpointing
 
-
-torch = pytest.importorskip("torch")
-pytest.importorskip("megatron.training.checkpointing")
-
-from relax.backends.megatron import checkpoint  # noqa: E402
+from relax.backends.megatron import checkpoint
 
 
 class _AdapterModel(torch.nn.Module):
@@ -96,8 +94,6 @@ def test_lora_checkpoint_accepts_only_trainable_adapters():
 
 
 def test_save_lora_only_filters_model_after_optimizer_state_is_built(monkeypatch):
-    import megatron.training.checkpointing as mcore_checkpointing
-
     seen = {}
 
     def fake_generate_state_dict(*_args, **_kwargs):
@@ -149,7 +145,6 @@ def test_lora_model_load_allows_missing_base_but_requires_adapter():
 
 
 def test_lora_only_save_keeps_full_model_for_hf_export(monkeypatch, tmp_path):
-    import megatron.training.checkpointing as mcore_checkpointing
     from megatron.bridge import AutoBridge
 
     from relax.backends.megatron import model as model_mod

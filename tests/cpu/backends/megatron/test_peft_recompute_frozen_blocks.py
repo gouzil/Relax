@@ -6,17 +6,16 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+import torch
+from torch.utils.checkpoint import checkpoint
 
-
-torch = pytest.importorskip("torch")
-checkpoint = pytest.importorskip("torch.utils.checkpoint").checkpoint
 
 pytestmark = pytest.mark.filterwarnings("ignore:None of the inputs have requires_grad=True:UserWarning")
 
 
 @pytest.fixture
 def recompute_case() -> SimpleNamespace:
-    recompute = pytest.importorskip("megatron.bridge.peft.recompute")
+    from megatron.bridge.peft import recompute
     from megatron.core.models.hybrid.hybrid_block import HybridStack
     from megatron.core.transformer.transformer_block import TransformerBlock
     from megatron.core.utils import make_viewless_tensor
@@ -144,7 +143,7 @@ def test_checkpointed_vision_adapter_respects_trainability_changes(recompute_cas
 
 
 def test_viewless_tensor_preserves_frozen_and_upstream_grad_states():
-    core_utils = pytest.importorskip("megatron.core.utils")
+    from megatron.core import utils as core_utils
 
     for requires_grad in (False, True):
         inputs = torch.ones(4, 3, requires_grad=requires_grad)
