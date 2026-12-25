@@ -2,19 +2,13 @@
 
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from importlib.metadata import version
 from io import BytesIO
 from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from packaging.version import Version
+import torch
 from PIL import Image
-
-
-torch = pytest.importorskip("torch")
-pytest.importorskip("sglang")
-pytestmark = pytest.mark.skipif(Version(version("sglang")) < Version("0.5.21"), reason="SGLang 0.5.21 patch")
 
 
 def jpeg(mode: str, size: tuple[int, int]) -> bytes:

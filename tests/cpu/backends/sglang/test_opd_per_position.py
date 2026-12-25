@@ -4,9 +4,9 @@ import importlib
 import inspect
 
 import pytest
+import torch
 
 
-torch = pytest.importorskip("torch")
 logprob = importlib.import_module("sglang.srt.layers.logprob_processor")
 
 

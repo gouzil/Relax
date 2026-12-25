@@ -12,10 +12,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
-
-
-torch = pytest.importorskip("torch")
-pytest.importorskip("sglang")
+import torch
 
 
 @pytest.fixture

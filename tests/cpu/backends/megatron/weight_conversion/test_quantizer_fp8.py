@@ -23,9 +23,7 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock
 
 import pytest
-
-
-torch = pytest.importorskip("torch")
+import torch
 
 
 # ---------------------------------------------------------------------------
@@ -542,7 +540,6 @@ class TestReceiverScaleLayout:
     def test_receiver_groups_must_agree_on_storage_not_runner(self, monkeypatch, tmp_path):
         import json
 
-        pytest.importorskip("sglang.srt.configs.model_config")
         from relax.utils.quant_cast import resolve_receiver_quantization_config
 
         checkpoint = {"text_config": {"dtype": "float16", "quantization_config": self._CONFIG}}
