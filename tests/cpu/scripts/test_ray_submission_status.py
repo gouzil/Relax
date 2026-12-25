@@ -20,7 +20,7 @@ WRAPPER = ROOT / "scripts/entrypoint/ray-bin/ray"
 
 @pytest.fixture
 def wrapper(monkeypatch):
-    pytest.importorskip("ray.dashboard.modules.job.cli")
+    importlib.import_module("ray.dashboard.modules.job.cli")
     loader = importlib.machinery.SourceFileLoader("ray_status_wrapper", str(WRAPPER))
     spec = importlib.util.spec_from_loader(loader.name, loader)
     module = importlib.util.module_from_spec(spec)

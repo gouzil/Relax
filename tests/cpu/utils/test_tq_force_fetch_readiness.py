@@ -9,7 +9,8 @@ import torch
 
 
 def _controller(status):
-    module = pytest.importorskip("transfer_queue.controller")
+    import transfer_queue.controller as module
+
     kind = module.TransferQueueController.__ray_metadata__.modified_class
     controller = object.__new__(kind)
     controller.controller_id = "isolated-readiness-test"

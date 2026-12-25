@@ -7,7 +7,6 @@ import pickle
 from argparse import Namespace
 
 import numpy as np
-import pytest
 import torch
 from tensordict import TensorDict
 
@@ -108,7 +107,7 @@ def test_sc_tensor_conversion_preserves_wire_values_dtypes_and_multirow_denomina
 
 
 def test_first_group_reaches_actor_before_gbs_and_advantages_drain_all_512_identities(monkeypatch):
-    module = pytest.importorskip("transfer_queue.controller")
+    import transfer_queue.controller as module
     from transfer_queue.metadata import extract_field_schema
 
     controller_type = module.TransferQueueController.__ray_metadata__.modified_class
