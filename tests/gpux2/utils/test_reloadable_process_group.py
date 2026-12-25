@@ -5,9 +5,9 @@
 from datetime import timedelta
 
 import pytest
+import torch
 
 
-torch = pytest.importorskip("torch")
 dist = torch.distributed
 pytestmark = pytest.mark.skipif(
     not dist.is_available() or not hasattr(dist, "all_gather_single"), reason="Torch single-tensor collective APIs"

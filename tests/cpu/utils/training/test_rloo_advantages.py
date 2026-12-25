@@ -14,9 +14,7 @@ import sys
 from types import ModuleType
 
 import pytest
-
-
-torch = pytest.importorskip("torch")
+import torch
 
 
 def _install_fake_megatron(monkeypatch):

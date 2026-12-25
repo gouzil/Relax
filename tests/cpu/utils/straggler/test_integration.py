@@ -10,6 +10,7 @@ from pathlib import Path
 from types import ModuleType, SimpleNamespace
 
 import pytest
+import torch
 
 from relax.utils.straggler import megatron_adapter
 from relax.utils.straggler import relax_integration as integration
@@ -136,7 +137,6 @@ def test_timing_events_come_from_the_active_accelerator(monkeypatch):
 
 
 def test_timing_events_on_cuda_are_device_generic_events(monkeypatch):
-    torch = pytest.importorskip("torch")
     from relax.utils import device
 
     built = []

@@ -9,9 +9,7 @@ import json
 from datetime import timedelta
 
 import pytest
-
-
-torch = pytest.importorskip("torch")
+import torch
 
 
 class _Unpicklable(str):
