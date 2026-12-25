@@ -225,7 +225,6 @@ def test_qwen3_vl_subtree_selection_keeps_validation_strict(invalid):
     ],
 )
 def test_install_checks_native_router_objective_before_mutation(mode, coeff, hash_layer, rejected):
-    pytest.importorskip("megatron.core")
     from megatron.core.transformer.moe.router import TopKRouter
 
     router = torch.nn.Module()

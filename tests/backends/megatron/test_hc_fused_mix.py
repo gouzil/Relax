@@ -33,7 +33,7 @@ def test_helper_import_does_not_replace_methods():
 
 @pytest.fixture
 def runtime(monkeypatch):
-    hc = pytest.importorskip("megatron.core.transformer.hyper_connection")
+    from megatron.core.transformer import hyper_connection as hc
     from megatron.core.transformer.transformer_config import TransformerConfig
 
     if not hasattr(hc, "GatedResidualHyperConnection"):

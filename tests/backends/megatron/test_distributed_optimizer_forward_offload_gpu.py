@@ -25,7 +25,6 @@ import torch.distributed as dist
 def test_distributed_optimizer_forward_offload_matches_resident_master(
     monkeypatch: pytest.MonkeyPatch, tmp_path, record_property, overlap: bool
 ) -> None:
-    pytest.importorskip("megatron.core", exc_type=ImportError)
     from megatron.core import parallel_state
     from megatron.core.distributed import DistributedDataParallel, DistributedDataParallelConfig
     from megatron.core.distributed import param_and_grad_buffer as buffer_module

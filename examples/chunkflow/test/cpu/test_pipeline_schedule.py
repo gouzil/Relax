@@ -162,7 +162,6 @@ def test_pipeline_plan_is_complete_dependency_valid_and_deadlock_free(lengths, p
 
 @pytest.mark.parametrize("padding", [0, 180])
 def test_plan_preserves_real_samples_and_excludes_alignment_padding(padding):
-    pytest.importorskip("megatron.core")
     import torch
 
     from examples.chunkflow.schedules import _plan
@@ -202,7 +201,6 @@ def test_plan_preserves_real_samples_and_excludes_alignment_padding(padding):
 @pytest.mark.parametrize("stage", range(4))
 @pytest.mark.parametrize("keep_last_k", [0, 1])
 def test_executor_routes_planned_shapes_for_ragged_units(monkeypatch, stage, keep_last_k, parent_window):
-    pytest.importorskip("megatron.core")
     import torch
     from megatron.training import global_vars
 
@@ -384,7 +382,6 @@ def test_executor_routes_planned_shapes_for_ragged_units(monkeypatch, stage, kee
 @pytest.mark.parametrize("keep_last_k", [0, 1])
 @pytest.mark.parametrize("loss_scale", [1.0, 8.0])
 def test_single_stage_prepacked_step_preserves_scaled_gradients(monkeypatch, keep_last_k, loss_scale):
-    pytest.importorskip("megatron.core")
     import torch
     from megatron.core.pipeline_parallel.schedules import backward_step
     from megatron.core.transformer.moe.moe_utils import MoEAuxLossAutoScaler
@@ -454,7 +451,6 @@ def test_single_stage_prepacked_step_preserves_scaled_gradients(monkeypatch, kee
 
 
 def test_parent_reader_rejects_multimodal_data_iterator_before_packing():
-    pytest.importorskip("megatron.core")
     import torch
 
     from examples.chunkflow.schedules import _next_parent
@@ -470,7 +466,6 @@ def test_parent_reader_rejects_multimodal_data_iterator_before_packing():
 
 @pytest.mark.parametrize("layout", [False, True])
 def test_expert_wrapper_rejects_non_nested_tensor_parallel_plans(monkeypatch, layout):
-    pytest.importorskip("megatron.core")
     import torch.distributed as dist
 
     from examples.chunkflow import schedules
